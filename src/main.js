@@ -362,8 +362,16 @@
   $('retryBtn').onclick = () => newRun(stage, dailyMode);
   $('toTitleBtn').onclick = toTitle;
   $('rTitleBtn').onclick = toTitle;
-  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(true); });
-  window.addEventListener('blur', () => pause(true));
+  // 画面から目が離れたら止める。ただし、焼いている最中だけ（始まる前・終わったあとは止めない）。
+  // 自慢の絵などをドラッグして別の場所へ落とすときも、窓から外れるので止めない
+  let dragging = false;
+  document.addEventListener('dragstart', () => { dragging = true; }, true);
+  document.addEventListener('dragend', () => { dragging = false; }, true);
+  document.addEventListener('drop', () => { dragging = false; }, true);
+  window.addEventListener('focus', () => { dragging = false; });
+  const awayPause = () => { if (!dragging && g && g.state === 'play') pause(true); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) awayPause(); });
+  window.addEventListener('blur', awayPause);
 
   function showResult() {
     mode = 'result';
