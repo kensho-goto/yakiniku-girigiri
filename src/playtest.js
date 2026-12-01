@@ -1,5 +1,5 @@
 // 試遊会用：遊んだ記録と感想を、試遊サーバー（tools/playtest.js）へ送る。
-// サーバーが無いところ（GitHub Pages など）では何もしない。
+// サーバーが無いところ（公開版など）では何もしない。
 (function (root) {
   'use strict';
   const $ = (id) => document.getElementById(id);

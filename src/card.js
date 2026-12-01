@@ -5,7 +5,7 @@
   const jaen = root.jaen || ((ja) => ja);
   const S = 1080;
   const INK = '#2a1206';
-  const URL_TEXT = 'kensho-goto.github.io/yakiniku-girigiri';
+  const URL_TEXT = 'yakiniku-girigiri.asobiba-games.workers.dev';
 
   // 今日の一枚と、店長のひとこと
   function pickCut(g) {

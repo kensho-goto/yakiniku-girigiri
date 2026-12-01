@@ -407,7 +407,7 @@
     $('result').hidden = false;
   }
   // 自慢する：結果を X・LINE などに送る文
-  const GAME_URL = 'https://kensho-goto.github.io/yakiniku-girigiri/';
+  const GAME_URL = 'https://yakiniku-girigiri.asobiba-games.workers.dev/';
   let shareText = '';
   function brag(tt) {
     if (g.stage) {
