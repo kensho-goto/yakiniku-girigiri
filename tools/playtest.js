@@ -3,7 +3,7 @@
 //   node tools/playtest.js            … この Mac で動かして、期間限定の URL（cloudflared）を作り、QR の画面を開く
 //   node tools/playtest.js --no-tunnel … URL を作らず、この Mac だけで動かす
 // 見る画面：http://127.0.0.1:8140/qr（配る QR）、http://127.0.0.1:8140/playtest（集計）
-// 変わらない入口：https://kensho-goto.github.io/yakiniku-girigiri/play/
+// 変わらない入口：https://yakiniku-girigiri.asobiba-games.workers.dev/play/
 //   URL を作るたびに、GitHub の playtest-url ブランチの url.json へ今の URL を書く（入口のページがそれを読んで飛ぶ）。
 //   書くには gh に kensho-goto でログインしていること。書かないときは --no-publish
 'use strict';
@@ -26,7 +26,7 @@ let publicUrl = null;
 // ===== 変わらない入口（GitHub に今の URL を書く） =====
 const REPO = process.env.PLAYTEST_REPO || 'kensho-goto/yakiniku-girigiri';
 const URL_BRANCH = 'playtest-url';
-const FIXED_URL = process.env.PLAYTEST_FIXED_URL || 'https://kensho-goto.github.io/yakiniku-girigiri/play/';
+const FIXED_URL = process.env.PLAYTEST_FIXED_URL || 'https://yakiniku-girigiri.asobiba-games.workers.dev/play/';
 const PUBLISH = !process.argv.includes('--no-publish') && !process.argv.includes('--no-tunnel');
 let ghToken = null, fixedReady = false, published = null;
 function token() {

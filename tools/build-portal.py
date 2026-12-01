@@ -52,7 +52,7 @@ def build(name, crazy):
         if f.endswith('.js') and f not in DROP_JS and (crazy or f != 'portal.js'):
             t = open('src/' + f, encoding='utf-8').read()
             if crazy and f == 'main.js':  # 自慢するボタンは外したので、行き先の URL も消す
-                t = re.sub(r"'https://(kensho-goto\.github\.io/yakiniku-girigiri/|x\.com/intent/post\?text=)'", "''", t)
+                t = re.sub(r"'https://(yakiniku-girigiri\.asobiba-games\.workers\.dev/|x\.com/intent/post\?text=)'", "''", t)
             open(out + '/src/' + f, 'w', encoding='utf-8').write(t)
     shutil.copytree('fonts', out + '/fonts')
     for f in ['icon-192.png', 'icon-512.png', 'icon-180.png']:

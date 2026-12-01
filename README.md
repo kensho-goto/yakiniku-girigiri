@@ -5,7 +5,7 @@
 焼き加減を見きわめて肉を焼く、スマホ向けのブラウザゲーム（オリジナルのクソゲー）です。
 限られた網で、何枚かの肉を同時に焼きます。表と裏の焼け具合と、網から上げたあとの余熱を読みます。焼けた肉は、好みに合う客へ出します。1回は75秒です。
 
-- スマホで遊ぶ：https://kensho-goto.github.io/yakiniku-girigiri/ （合言葉「いいんじゃ」。一緒に作るメンバー用の試作版）
+- 遊ぶ：https://yakiniku-girigiri.asobiba-games.workers.dev/ （合言葉なし）
 - 参考作品の分析：[docs/references.md](docs/references.md)
 
 ## 起動のしかた（パソコン）
@@ -20,9 +20,9 @@ node tools/bot.js  # 自動の遊び手で、作戦ごとの点の出方をく�
 
 ## Cloudflare に出す
 
-- 公開先：https://yakiniku-girigiri.asobiba-games.workers.dev （合言葉なし。GitHub Pages と同じ中身）
+- 公開先：https://yakiniku-girigiri.asobiba-games.workers.dev （合言葉なし。公開先はここだけ。2026-12-01 に名前の入る GitHub Pages は閉じた）
 - 出し直すとき：`npm run deploy:cf`（テスト → `_site/` に集める → `wrangler deploy`）。この Mac の wrangler に、ブラウザでサインイン済みであること。
-- 載せるファイルを足したときは `tools/build-site.sh` の cp の行だけを直します（GitHub Pages もこれを使います）。
+- 載せるファイルを足したときは `tools/build-site.sh` の cp の行だけを直します。
 
 ## 試遊会（人に遊んでもらう）
 
@@ -31,7 +31,7 @@ npm run playtest   # この Mac でゲームを動かし、期間限定のURLと
 ```
 
 - QR の画面（http://127.0.0.1:8140/qr）を見せて、スマホのカメラで読んでもらいます。同じ Wi-Fi でなくても遊べます。合言葉「いいんじゃ」を聞きます（URL が変わるたびに1回）。
-- **変わらない入口**：https://kensho-goto.github.io/yakiniku-girigiri/play/ 。開くと、そのときの試遊会へ自動で飛びます。QR の画面も、この入口の QR を出します（「この QR はずっと同じ」と出ます）。一度印刷すれば、サーバーを動かし直しても使えます。
+- **変わらない入口**：https://yakiniku-girigiri.asobiba-games.workers.dev/play/ 。開くと、そのときの試遊会へ自動で飛びます。QR の画面も、この入口の QR を出します（「この QR はずっと同じ」と出ます）。一度印刷すれば、サーバーを動かし直しても使えます。
   - しくみ：URL を作るたびに、試遊サーバーが GitHub の `playtest-url` ブランチの `url.json` に今の URL を書きます。止めると「いまは試遊会をしていません」に変わります。
   - 書くには、この Mac の gh に kensho-goto でログインしていること。書かないときは `--no-publish`（そのときは QR が毎回変わります）。
 - 遊ぶ人は、名前（ニックネーム）を入れてから始めます（入れないと始まりません）。
@@ -224,7 +224,7 @@ npm run playtest   # この Mac でゲームを動かし、期間限定のURLと
 - アイコンは `tools/icon.html` が元。`node tools/icon.js` で `icon-*.png` を作り直す。
 
 ## 公開・ことば・ゲームサイト
-- 公開版：https://kensho-goto.github.io/yakiniku-girigiri/ （main に入れると `.github/workflows/pages.yml` が更新する。ページが読むファイルが欠けていたら止まる）
+- 公開版：https://yakiniku-girigiri.asobiba-games.workers.dev/ （`npm run deploy:cf` で出す。ページが読むファイルが欠けていたら止まる。公開の住所に人の名前を入れない）
 - ことば：日本語の端末は日本語、中国語の端末（台湾・香港も）は中国語＝簡体字、ほかは英語（`src/i18n.js`。`?lang=ja|en|zh`、タイトルの左上の地球の印を押すと、3つのことばから選べる）。中国語は英語の文を `src/zh.js` の表で置きかえる。中国語の名前は「滋滋」
 - 遊んだ数：GoatCounter（`src/count.js`。公開版だけ・クッキーなし）。説明は `about.html`
 - 電波なし：`sw.js`（いつもは新しいものを取りに行き、つながらないときだけとっておいたものを出す）

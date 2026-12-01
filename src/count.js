@@ -1,10 +1,10 @@
 // 何人が遊んで、どこでやめたかを数える（GoatCounter。クッキーを使わず、名前や端末の記録は送らない）
-// 公開の場所（GitHub Pages）だけで数える。手元・試遊会・ゲームサイト版では何もしない
+// 公開の場所（Cloudflare）だけで数える。手元・試遊会・ゲームサイト版では何もしない
 // 電波がなくても遊べるように、一度開いたら中身をとっておく（sw.js）
 (function () {
   'use strict';
   const CODE = 'ju-yakiniku'; // GoatCounter のサイト名（https://ju-yakiniku.goatcounter.com）
-  const PUBLIC = location.hostname === 'kensho-goto.github.io';
+  const PUBLIC = location.hostname === 'yakiniku-girigiri.asobiba-games.workers.dev';
   let ready = null;
   function load() {
     if (ready) return ready;
